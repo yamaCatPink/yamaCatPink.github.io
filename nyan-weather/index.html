@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#9ddcff">
+  <meta name="description" content="天気に合わせて仔猫が動く、スマホ向け天気予報アプリ。">
+  <title>こねこ天気予報</title>
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/cat-anim.css">
+  <script src="js/config.js" defer></script>
+  <script src="js/weather-api.js" defer></script>
+  <script src="js/weather-mapper.js" defer></script>
+  <script src="js/cat-controller.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="こねこ天気予報 ホーム">
+        <span class="brand-mark" aria-hidden="true">☁</span>
+        <span>こねこ天気予報</span>
+      </a>
+      <button class="icon-button location-button" id="location-button" type="button" aria-label="現在地の天気">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-13a7 7 0 1 0-14 0c0 6.8 7 13 7 13Z"/><circle cx="12" cy="9" r="2.3"/></svg>
+      </button>
+    </header>
+
+    <section class="city-section" aria-label="都市を選ぶ">
+      <div class="city-chips" id="city-chips">
+        <button class="city-chip is-active" type="button" data-city="Tokyo">東京</button>
+        <button class="city-chip" type="button" data-city="Osaka">大阪</button>
+        <button class="city-chip" type="button" data-city="Sapporo">札幌</button>
+        <button class="city-chip" type="button" data-city="Naha">那覇</button>
+      </div>
+      <form class="city-search" id="city-search">
+        <label class="visually-hidden" for="city-input">都市名を入力</label>
+        <input id="city-input" name="city" type="search" placeholder="都市を検索" autocomplete="off">
+        <button type="submit" aria-label="都市を検索">⌕</button>
+      </form>
+    </section>
+
+    <section class="weather-stage" id="weather-stage" data-state="sunny-nap" aria-labelledby="city-name">
+      <div class="stage-sky" aria-hidden="true"><span class="sky-orb"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span></div>
+      <div class="stage-heading">
+        <p class="eyebrow" id="local-date">きょうの空模様</p>
+        <h1 id="city-name">東京</h1>
+        <p class="current-condition" id="current-condition">晴れ</p>
+      </div>
+      <div class="temperature" id="current-temperature">--<span>°</span></div>
+      <p class="stage-message" id="stage-message" aria-live="polite">ひだまりでおひるね中…</p>
+
+      <div class="cat-stage" id="cat-stage">
+        <div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        <button class="cat-button" id="cat-button" type="button" aria-label="ねこをタップして反応を見る">
+          <svg class="cat-svg" viewBox="0 0 300 260" role="img" aria-labelledby="cat-title cat-desc">
+            <title id="cat-title">天気に合わせて動く仔猫</title>
+            <desc id="cat-desc">まるい茶トラの仔猫が天気に合わせて表情やポーズを変えます。</desc>
+            <g class="weather-effects" aria-hidden="true">
+              <path class="rain-drop drop-a" d="M45 38c0 7-10 7-10 0 0-4 5-11 5-11s5 7 5 11Z"/>
+              <path class="rain-drop drop-b" d="M256 74c0 7-10 7-10 0 0-4 5-11 5-11s5 7 5 11Z"/>
+              <path class="snowflake snow-a" d="M46 72v18m-8-14 16 10m0-10-16 10"/>
+              <path class="snowflake snow-b" d="M251 27v18m-8-14 16 10m0-10-16 10"/>
+              <path class="lightning" d="m234 48-15 22h12l-8 20 24-29h-13l8-13Z"/>
+              <path class="wind-line wind-a" d="M26 96h54m-43 10h35"/>
+              <path class="wind-line wind-b" d="M222 105h52m-34 10h28"/>
+              <path class="heart" d="M150 45c-12-12-27 7 0 25 27-18 12-37 0-25Z"/>
+              <path class="tap-drop" d="M150 34c0 7-10 7-10 0 0-4 5-11 5-11s5 7 5 11Z"/>
+            </g>
+            <g class="shelter-item">
+              <path class="umbrella" d="M48 155q4-69 102-75 93 5 102 75-26-24-51 0-25-24-51 0-26-24-51 0-25-24-51 0Z"/>
+              <path class="umbrella-pole" d="M150 81v99q0 16 13 12"/>
+            </g>
+            <g class="scarf-item">
+              <path class="scarf" d="M102 144q48 14 96 0l-5 17q-43 14-87 0Z"/>
+              <path class="scarf-tail" d="m176 157 8 37-17-5-5-29Z"/>
+            </g>
+            <ellipse class="cat-shadow" cx="150" cy="220" rx="82" ry="14"/>
+            <g class="cat-body">
+              <path class="tail" d="M207 188q44 11 43-23-1-23-25-18" />
+              <ellipse class="body-shape" cx="153" cy="183" rx="61" ry="47"/>
+              <path class="belly" d="M119 183q30-34 63 0 12 20 0 37h-61q-14-18-2-37Z"/>
+              <path class="leg leg-left" d="M110 202q-12 20 5 22h25v-10q-13-1-10-13Z"/>
+              <path class="leg leg-right" d="M164 211v13h30q13-3 1-13l-7-10Z"/>
+            </g>
+            <g class="cat-head">
+              <path class="ear ear-left" d="m91 86 5-51q3-13 14-2l39 43Z"/>
+              <path class="ear-inner ear-inner-left" d="m102 67 2-21 23 23Z"/>
+              <path class="ear ear-right" d="m161 76 35-43q12-12 15 2l6 55Z"/>
+              <path class="ear-inner ear-inner-right" d="m178 68 24-25 2 34Z"/>
+              <ellipse class="head-shape" cx="150" cy="105" rx="67" ry="58"/>
+              <path class="head-stripe stripe-one" d="M139 51q-10 20 1 34"/>
+              <path class="head-stripe stripe-two" d="M157 48q-8 20 1 34"/>
+              <path class="head-stripe stripe-three" d="M175 54q-8 17 1 29"/>
+              <g class="eyes">
+                <path class="eye eye-left" d="M112 104q13-13 26 0-13 15-26 0Z"/>
+                <path class="eye eye-right" d="M162 104q13-13 26 0-13 15-26 0Z"/>
+                <circle class="pupil pupil-left" cx="125" cy="104" r="4"/>
+                <circle class="pupil pupil-right" cx="175" cy="104" r="4"/>
+              </g>
+              <path class="sleep-eye sleep-eye-left" d="M112 105q13 8 26 0"/>
+              <path class="sleep-eye sleep-eye-right" d="M162 105q13 8 26 0"/>
+              <ellipse class="cheek cheek-left" cx="106" cy="122" rx="12" ry="6"/>
+              <ellipse class="cheek cheek-right" cx="194" cy="122" rx="12" ry="6"/>
+              <path class="nose" d="m146 119 4-3 4 3-4 4Z"/>
+              <path class="mouth" d="M150 123q-7 8-13 2m13-2q7 8 13 2"/>
+              <path class="whiskers" d="m102 113-24-5m24 12-26 3m120-10 24-5m-24 12 26 3"/>
+            </g>
+          </svg>
+        </button>
+        <div class="speech-bubble" id="speech-bubble" aria-live="polite">すやすや…</div>
+      </div>
+      <div class="weather-details" aria-label="現在の天気の詳細">
+        <span><b id="detail-feels">--°</b><small>体感</small></span>
+        <span><b id="detail-wind">-- m/s</b><small>風</small></span>
+        <span><b id="detail-rain">--%</b><small>降水</small></span>
+      </div>
+      <p class="data-status" id="data-status" role="status">デモ予報を読み込み中…</p>
+    </section>
+
+    <section class="forecast-section" aria-labelledby="forecast-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">これからの空</p><h2 id="forecast-title">3時間ごとの予報</h2></div>
+        <span class="swipe-hint">横にスワイプ <span aria-hidden="true">→</span></span>
+      </div>
+      <div class="forecast-rail" id="forecast-rail" role="group" aria-label="時間別予報"></div>
+    </section>
+
+    <details class="demo-drawer" id="demo-drawer">
+      <summary><span aria-hidden="true">✦</span> 発表用デモ <span class="drawer-chevron" aria-hidden="true">⌄</span></summary>
+      <p>天気を選ぶと、猫のアニメーションをすぐに再生できます。</p>
+      <div class="demo-buttons">
+        <button type="button" data-demo="sunny-nap">☀️ 晴れ昼寝</button>
+        <button type="button" data-demo="rain-shelter">☔ 大雨</button>
+        <button type="button" data-demo="thunder">⚡ 雷</button>
+        <button type="button" data-demo="snow">❄️ 雪</button>
+        <button type="button" data-demo="wind">💨 強風</button>
+      </div>
+    </details>
+    <footer>天気データ: OpenWeatherMap <span aria-hidden="true">·</span> <span id="updated-time">オフラインデモ</span></footer>
+  </main>
+</body>
+</html>

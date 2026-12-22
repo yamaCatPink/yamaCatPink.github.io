@@ -1,0 +1,23 @@
+{
+  "city": {
+    "name": "東京",
+    "country": "JP",
+    "timezone": 32400,
+    "sunrise": 1797897000,
+    "sunset": 1797931800
+  },
+  "list": [
+    { "dt": 1797901200, "main": { "temp": 24.1, "feels_like": 25.0, "humidity": 48 }, "wind": { "speed": 2.1 }, "pop": 0, "weather": [{ "id": 800, "description": "晴れ", "icon": "01d" }] },
+    { "dt": 1797912000, "main": { "temp": 25.0, "feels_like": 25.8, "humidity": 45 }, "wind": { "speed": 2.4 }, "pop": 0, "weather": [{ "id": 800, "description": "快晴", "icon": "01d" }] },
+    { "dt": 1797922800, "main": { "temp": 22.6, "feels_like": 22.9, "humidity": 53 }, "wind": { "speed": 3.2 }, "pop": 0.1, "weather": [{ "id": 801, "description": "薄い雲", "icon": "02d" }] },
+    { "dt": 1797933600, "main": { "temp": 19.3, "feels_like": 18.5, "humidity": 61 }, "wind": { "speed": 4.1 }, "pop": 0.2, "weather": [{ "id": 803, "description": "雲", "icon": "04n" }] },
+    { "dt": 1797944400, "main": { "temp": 17.8, "feels_like": 16.2, "humidity": 65 }, "wind": { "speed": 3.8 }, "pop": 0.4, "weather": [{ "id": 500, "description": "小雨", "icon": "10n" }] },
+    { "dt": 1797955200, "main": { "temp": 15.2, "feels_like": 13.8, "humidity": 71 }, "wind": { "speed": 4.8 }, "pop": 0.8, "weather": [{ "id": 501, "description": "雨", "icon": "10n" }] },
+    { "dt": 1797966000, "main": { "temp": 13.0, "feels_like": 11.4, "humidity": 74 }, "wind": { "speed": 13.2 }, "pop": 0.6, "weather": [{ "id": 804, "description": "厚い雲", "icon": "04n" }] },
+    { "dt": 1797976800, "main": { "temp": 11.4, "feels_like": 9.8, "humidity": 70 }, "wind": { "speed": 2.5 }, "pop": 0.2, "weather": [{ "id": 600, "description": "小雪", "icon": "13n" }] },
+    { "dt": 1797987600, "main": { "temp": 8.2, "feels_like": 6.5, "humidity": 68 }, "wind": { "speed": 2.0 }, "pop": 0.1, "weather": [{ "id": 800, "description": "快晴", "icon": "01n" }] },
+    { "dt": 1797998400, "main": { "temp": 7.5, "feels_like": 5.9, "humidity": 66 }, "wind": { "speed": 2.2 }, "pop": 0, "weather": [{ "id": 801, "description": "薄い雲", "icon": "02n" }] },
+    { "dt": 1798009200, "main": { "temp": 6.8, "feels_like": 4.7, "humidity": 63 }, "wind": { "speed": 3.0 }, "pop": 0, "weather": [{ "id": 800, "description": "晴れ", "icon": "01d" }] },
+    { "dt": 1798020000, "main": { "temp": 9.4, "feels_like": 8.0, "humidity": 59 }, "wind": { "speed": 1.9 }, "pop": 0, "weather": [{ "id": 802, "description": "部分的に曇り", "icon": "03d" }] }
+  ]
+}

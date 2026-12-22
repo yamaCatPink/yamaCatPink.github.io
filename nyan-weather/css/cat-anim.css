@@ -1,0 +1,93 @@
+.cat-svg { --fur: #e9a15e; --fur-light: #ffd8a5; --stripe: #bd7041; --eye: #533d39; }
+.cat-body, .cat-head, .tail, .shelter-item, .scarf-item, .weather-effects, .eyes, .sleep-eye, .mouth, .lightning, .heart, .tap-drop, .rain-drop, .snowflake, .wind-line { transform-box: fill-box; }
+.cat-body, .cat-head { transform-origin: center; }
+.head-shape, .body-shape { fill: var(--fur); stroke: #a96d48; stroke-width: 2.5; }
+.belly { fill: var(--fur-light); }
+.ear { fill: var(--fur); stroke: #a96d48; stroke-width: 2.5; stroke-linejoin: round; }
+.ear-inner { fill: #ef9c9c; }
+.head-stripe, .tail { fill: none; stroke: var(--stripe); stroke-linecap: round; stroke-width: 7; }
+.tail { stroke-width: 13; }
+.leg { fill: var(--fur); stroke: #a96d48; stroke-linejoin: round; stroke-width: 2; }
+.cat-shadow { fill: #607f9c24; }
+.eye { fill: #fff; stroke: #483b3b; stroke-width: 2; }
+.pupil { fill: var(--eye); }
+.sleep-eye { display: none; fill: none; stroke: #493a38; stroke-linecap: round; stroke-width: 3; }
+.cheek { fill: #ef8f8f80; }
+.nose { fill: #ab6266; }
+.mouth, .whiskers { fill: none; stroke: #72504b; stroke-linecap: round; stroke-width: 2; }
+.whiskers { stroke-width: 1.5; opacity: .7; }
+.shelter-item, .scarf-item, .rain-drop, .snowflake, .lightning, .wind-line, .heart, .tap-drop { display: none; }
+.umbrella { fill: #9787dc; stroke: #766abd; stroke-width: 3; stroke-linejoin: round; }
+.umbrella-pole { fill: none; stroke: #765c55; stroke-linecap: round; stroke-width: 5; }
+.scarf { fill: #e88086; stroke: #c65e70; stroke-width: 2; }
+.scarf-tail { fill: #f39397; stroke: #c65e70; stroke-width: 2; }
+.weather-effects { position: absolute; inset: 0; pointer-events: none; }
+.rain-drop { fill: #4c9fe2; }
+.snowflake { fill: none; stroke: #fff; stroke-linecap: round; stroke-width: 3; }
+.lightning { fill: #ffe15c; stroke: #f5b63a; stroke-width: 2; }
+.wind-line { fill: none; stroke: #fff; stroke-linecap: round; stroke-width: 4; }
+.heart { fill: #fa7b98; }
+.tap-drop { fill: #7ac8f2; }
+.particles { position: absolute; inset: 0; pointer-events: none; }
+.particles i { position: absolute; width: 7px; height: 7px; border-radius: 50%; background: #fff8d1; opacity: 0; }
+.particles i:nth-child(1) { top: 27%; left: 15%; }
+.particles i:nth-child(2) { top: 43%; right: 15%; }
+.particles i:nth-child(3) { top: 70%; left: 24%; }
+.particles i:nth-child(4) { top: 35%; right: 26%; }
+.particles i:nth-child(5) { top: 67%; right: 19%; }
+.weather-stage[data-state="sunny-nap"] .cat-head { animation: sleepy-bob 2.8s ease-in-out infinite; }
+.weather-stage[data-state="sunny-nap"] .cat-body { transform: translateY(10px) scaleY(.86); }
+.weather-stage[data-state="sunny-nap"] .eyes { display: none; }
+.weather-stage[data-state="sunny-nap"] .sleep-eye { display: initial; }
+.weather-stage[data-state="sunny-nap"] .mouth { animation: purr 1.4s ease-in-out infinite alternate; }
+.weather-stage[data-state="sunny-nap"] .particles i { display: block; animation: sparkle 2s ease-in-out infinite; }
+.weather-stage[data-state="sunny-nap"] .particles i:nth-child(even) { animation-delay: .9s; }
+.weather-stage[data-state="rain-shelter"] { background: linear-gradient(160deg, #8799b3, #abb8ca 54%, #d1d6df); }
+.weather-stage[data-state="rain-shelter"] .sky-orb { opacity: 0; }
+.weather-stage[data-state="rain-shelter"] .cloud { background: #73829a; opacity: .55; }
+.weather-stage[data-state="rain-shelter"] .shelter-item, .weather-stage[data-state="rain-shelter"] .rain-drop { display: initial; }
+.weather-stage[data-state="rain-shelter"] .cat-head { animation: shiver .5s ease-in-out infinite; }
+.weather-stage[data-state="rain-shelter"] .cat-body { transform: translateY(8px) scale(.92); }
+.weather-stage[data-state="rain-shelter"] .cheek { fill: #86b8d5; }
+.weather-stage[data-state="rain-shelter"] .drop-a { animation: falling-rain .8s linear infinite; }
+.weather-stage[data-state="rain-shelter"] .drop-b { animation: falling-rain 1s .3s linear infinite; }
+.weather-stage[data-state="thunder"] { background: linear-gradient(160deg, #56617f, #7d88a4 60%, #aab4c7); }
+.weather-stage[data-state="thunder"] .sky-orb { opacity: 0; }
+.weather-stage[data-state="thunder"] .cloud { background: #59647e; opacity: .8; }
+.weather-stage[data-state="thunder"] .lightning { display: initial; animation: flash 2.8s steps(1) infinite; }
+.weather-stage[data-state="thunder"] .rain-drop { display: initial; animation: falling-rain .7s linear infinite; }
+.weather-stage[data-state="thunder"] .cat-head { animation: startled .7s ease-in-out infinite alternate; }
+.weather-stage[data-state="thunder"] .cat-body { animation: startled-body .7s ease-in-out infinite alternate; }
+.weather-stage[data-state="thunder"] .eye { fill: #fff; }
+.weather-stage[data-state="snow"] { background: linear-gradient(160deg, #abd6ef, #d4efff 58%, #f0f9ff); }
+.weather-stage[data-state="snow"] .sky-orb { opacity: .35; }
+.weather-stage[data-state="snow"] .scarf-item, .weather-stage[data-state="snow"] .snowflake { display: initial; }
+.weather-stage[data-state="snow"] .cat-head { animation: snowy-bob 2s ease-in-out infinite; }
+.weather-stage[data-state="snow"] .snow-a { animation: drift 3s linear infinite; }
+.weather-stage[data-state="snow"] .snow-b { animation: drift 3.8s 1s linear infinite; }
+.weather-stage[data-state="wind"] { background: linear-gradient(160deg, #a4d9e6, #c8e8ee 56%, #eaf6f1); }
+.weather-stage[data-state="wind"] .wind-line { display: initial; animation: gust 1s ease-in-out infinite alternate; }
+.weather-stage[data-state="wind"] .cat-body { animation: brace .35s ease-in-out infinite alternate; }
+.weather-stage[data-state="wind"] .cat-head { animation: gust-head .5s ease-in-out infinite alternate; }
+.weather-stage.is-night .sky-orb { width: 48px; height: 48px; background: #fff3bf; box-shadow: 0 0 0 9px #fff4ca32, 0 0 28px #fff4ca; }
+.weather-stage.is-night { filter: saturate(.84); }
+.weather-stage.is-tap .heart { display: initial; animation: float-up .9s ease-out both; }
+.weather-stage.is-tap .tap-drop { display: initial; animation: float-up 1s .12s ease-out both; }
+.weather-stage.is-tap .cat-head { animation: tap-bounce .36s ease-out; }
+.weather-stage.is-tap .cat-body { animation: tap-bounce .36s ease-out; }
+
+@keyframes sleepy-bob { 0%, 100% { transform: translateY(2px) rotate(-2deg); } 50% { transform: translateY(6px) rotate(2deg); } }
+@keyframes purr { to { transform: scale(1.12); } }
+@keyframes sparkle { 0%, 100% { opacity: 0; transform: scale(.5); } 50% { opacity: 1; transform: scale(1.2); } }
+@keyframes shiver { 0%, 100% { transform: translateX(-2px) rotate(-2deg); } 50% { transform: translateX(2px) rotate(2deg); } }
+@keyframes falling-rain { from { transform: translateY(-30px); opacity: 0; } 20% { opacity: 1; } to { transform: translateY(48px); opacity: 0; } }
+@keyframes flash { 0%, 47%, 51%, 100% { opacity: 0; } 48%, 50% { opacity: 1; } }
+@keyframes startled { from { transform: translateY(-3px) scale(1.03); } to { transform: translateY(3px) scale(.98); } }
+@keyframes startled-body { from { transform: translateY(3px); } to { transform: translateY(-2px); } }
+@keyframes snowy-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes drift { from { transform: translate(0, -25px) rotate(0); opacity: 0; } 20% { opacity: 1; } to { transform: translate(-15px, 45px) rotate(90deg); opacity: 0; } }
+@keyframes brace { from { transform: translateX(-4px) rotate(-3deg); } to { transform: translateX(3px) rotate(3deg); } }
+@keyframes gust-head { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes gust { from { transform: translateX(-14px); opacity: .4; } to { transform: translateX(14px); opacity: 1; } }
+@keyframes float-up { from { opacity: 0; transform: translateY(12px) scale(.5); } 35% { opacity: 1; } to { opacity: 0; transform: translateY(-34px) scale(1.1); } }
+@keyframes tap-bounce { 40% { transform: translateY(-9px) scale(1.04); } 100% { transform: translateY(0); } }
